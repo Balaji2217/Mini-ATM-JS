@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      accBalance = 5000;
+      let isLogout = false;
+
+      attempt = 0;
+      alert("Welcome to Mini ATM System !");
+      while (attempt <= 3) {
+        attemptnum();
+      }
+      if (attempt > 3 && isLogout === false) {
+        alert("Your Acc Has Been Locked !");
+      }
+      function attemptnum() {
+        let accPIN = Number(prompt("Enter Pin :"));
+        if (accPIN === 1234) {
+          useroption();
+        } else {
+          attempt++;
+          alert("Please Enter The Correct PIN !");
+        }
+      }
+      function useroption() {
+        console.log(
+          "ATM MENU \n \t1. Check Balance\n\t2.Deposit Money\n\t3.Withdraw Money\n\t4.Logout",
+        );
+        let choice = Number(prompt("Choose Option"));
+        if (choice === 1) {
+          balance();
+        } else if (choice === 2) {
+          deposit();
+        } else if (choice === 3) {
+          withdraw();
+        } else if (choice === 4) {
+          logout();
+        } else {
+          alert("Please Enter The Correct Option !");
+          useroption();
+        }
+      }
+      function balance() {
+        console.log(`Your Current Account Balance Is : ${accBalance}`);
+        useroption();
+        localStorage.setItem("balance", accBalance);
+        sessionStorage.setItem("balance", accBalance);
+      }
+      function deposit() {
+        let depamt = Number(prompt("Enter The Cash Amount To Deposit :"));
+        accBalance = accBalance + depamt;
+        console.log(`Your Updated Account Balance Is : ${accBalance}`);
+        localStorage.setItem("balance", accBalance);
+        sessionStorage.setItem("balance", accBalance);
+        useroption();
+      }
+      function withdraw() {
+        let withamt = Number(prompt("Enter The Cash Amount To Withdraw : "));
+        if (withamt <= accBalance) {
+          accBalance = accBalance - withamt;
+          localStorage.setItem("balance", accBalance);
+          sessionStorage.setItem("balance", accBalance);
+          console.log(`Your Updated Account Balance Is : ${accBalance}`);
+        } else {
+          alert("Insufficient Balance !\nTry Again");
+          useroption();
+        }
+        useroption();
+      }
+      function logout() {
+        alert("Thanks For Using Our ATM !");
+        attempt = 4;
+        isLogout = true;
+      }
+    </script>
+  </body>
+</html>
